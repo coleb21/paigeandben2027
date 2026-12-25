@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paige &amp; Ben Save the Date</title>
+<meta name="description" content="July 11, 2027 in Valle de Guadalupe, Mexico">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coleb21.github.io/paigeandben2027/">
+<meta property="og:title" content="Paige &amp; Ben Save the Date">
+<meta property="og:description" content="July 11, 2027 in Valle de Guadalupe, Mexico">
+<meta property="og:image" content="https://coleb21.github.io/paigeandben2027/wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wine:#741a26;--cream:#f9f4ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:#33051f;color:var(--cream);font:600 20px/1.2 "Cormorant Garamond",Georgia,serif;overflow:hidden;display:grid;place-items:center;position:relative}
+.back{position:fixed;inset:-40px;background:url(first.jpg) center/cover;filter:blur(28px) brightness(.8)}
+.stage{position:relative;width:min(100%,calc(100vh*9/16));width:min(100%,calc(100dvh*9/16));aspect-ratio:9/16;overflow:hidden;background:url(first.jpg) center/cover}
+video{display:block;width:100%;height:100%;object-fit:cover}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.open{position:absolute;inset:0;width:100%;border:0;background:none;display:grid;place-content:center;justify-items:center;gap:16px}
+.open i{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--cream);box-shadow:0 6px 24px #0006}
+.open svg{width:34px;height:34px;margin-left:6px;fill:var(--wine)}
+.open span{background:var(--wine);padding:9px 20px 11px;border-radius:99px;font-size:21px}
+.links{position:absolute;left:max(16px,8%);right:max(16px,8%);bottom:2.6%;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:rise .7s ease-out both}
+.links a{display:grid;place-items:center;min-height:52px;padding:4px 8px 7px;border-radius:6px;text-decoration:none;text-align:center;font-weight:700;font-size:clamp(18px,5vw,22px);border:2px solid var(--cream);background:var(--wine);box-shadow:0 4px 16px #0006}
+.links a:first-child{background:var(--cream);color:var(--wine)}
+.small{position:absolute;border:0;background:#33051fcc;border-radius:99px;min-height:44px;padding:4px 18px 7px;font-size:18px}
+#skip{bottom:3%;left:50%;transform:translateX(-50%)}
+#again{top:max(12px,1.6%);right:12px}
+@media(min-aspect-ratio:1/1){.open{position:fixed;background:url(wide.jpg) center/cover}.open i{position:absolute;left:77%;top:79%;transform:translate(-50%,-50%);width:min(19vh,150px);height:min(19vh,150px)}.open svg{width:38%;height:38%;margin-left:7%}.open span{display:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.links{animation:none}}
+</style>
+<div class="back" aria-hidden="true"></div>
+<main class="stage">
+  <video id="film" src="save-the-date.mp4" poster="first.jpg" preload="auto" playsinline aria-label="Save the date! Paige and Ben, July 11, 2027, Valle de Guadalupe, Mexico. Formal invitation to follow."></video>
+  <button class="open" id="open" aria-label="Tap to play the save the date"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.500z"/></svg></i><span>Tap to play</span></button>
+  <button class="small" id="skip" hidden>Skip to RSVP</button>
+  <button class="small" id="again" hidden>Replay</button>
+  <nav class="links" id="links" hidden>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSd1lB5Lhlxw9C2FAGKXPfsqCIksd54HGNAKuzEgjGo-4TpgyQ/viewform" target="_blank" rel="noopener">Early RSVP</a>
+    <a href="https://www.zola.com/wedding/paigeandbencole" target="_blank" rel="noopener">Details</a>
+  </nav>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),film=$('film'),stage=document.querySelector('.stage');
+let wanted=false,retried=false;
+function show(s){$('open').hidden=s!=='start';$('skip').hidden=s!=='play';$('links').hidden=$('again').hidden=s!=='end'}
+function end(){wanted=false;film.pause();show('end')}
+// If the video can't play at all, guests still get the finished card and both buttons.
+function still(){film.hidden=true;stage.style.backgroundImage='url(still.jpg)';end();$('again').hidden=true}
+function play(){wanted=true;show('play');film.play().catch(e=>{if(e.name==='NotAllowedError'){wanted=false;show('start')}})}
+async function retry(){
+  if(retried){still();return}
+  retried=true;
+  try{const r=await fetch('save-the-date.mp4');if(!r.ok)throw 0;
+    film.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));film.load();if(wanted)play()}
+  catch(e){still()}
+}
+film.addEventListener('error',retry);
+film.addEventListener('ended',end);
+$('open').onclick=play;
+$('again').onclick=()=>{film.currentTime=0;play()};
+$('skip').onclick=()=>{if(film.duration)film.currentTime=Math.max(0,film.duration-.1);end()};
+}
+</script>
+
+</body></html>
